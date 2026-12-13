@@ -1,4 +1,3 @@
-import { BLOG_POSTS, type BlogBlock, type BlogPost } from "~/data/blog";
 import { renderComponentDocMarkdown } from "~/components/legacy/docs/component-doc-markdown";
 import { getComponentDocBySlug } from "~/components/legacy/docs/component-documents";
 import { getLocalizedPathname, stripLocalePrefix } from "~/i18n/locale-paths";
@@ -17,13 +16,7 @@ export interface MarkdownForAgentsResult {
 
 const FOOTER = `\n\n---\n_Source: ${SITE_URL} — markdown rendering for agents. HTML is the canonical version._`;
 
-const STATIC_ROUTE_IDS = [
-	"home",
-	"work",
-	"components",
-	"blog",
-	"iphone",
-] as const;
+const STATIC_ROUTE_IDS = ["home", "work", "components", "iphone"] as const;
 type StaticRouteId = (typeof STATIC_ROUTE_IDS)[number];
 
 /**
@@ -77,11 +70,6 @@ function buildStaticListMarkdown(
 			href: getLocalizedPathname(locale, c.pathEn),
 			label: c.title[locale],
 		}));
-	} else if (routeId === "blog") {
-		links = BLOG_POSTS.map((post) => ({
-			href: getLocalizedPathname(locale, `/blog/${post.slug}`),
-			label: post.title[locale],
-		}));
 	}
 
 	const intro =
@@ -97,48 +85,13 @@ function buildStaticListMarkdown(
 	return `# ${title}\n\n${description}${intro ? `\n\n${intro}` : ""}${linksSection}`.trim();
 }
 
-function serializeBlogBlock(block: BlogBlock, locale: SupportedLocale): string {
-	switch (block.type) {
-		case "heading": {
-			const prefix = block.level === 2 ? "## " : "### ";
-			return `${prefix}${block.content[locale]}`;
-		}
-		case "paragraph":
-			return block.content[locale];
-		case "bullets":
-			return block.items.map((item) => `- ${item[locale]}`).join("\n");
-		case "quote":
-			return block.author
-				? `> ${block.content[locale]}\n> — ${block.author[locale]}`
-				: `> ${block.content[locale]}`;
-		case "callout":
-			return `> **${block.kind}**: ${block.content[locale]}`;
-		default:
-			return "";
-	}
-}
-
-function buildBlogPostMarkdown(
-	post: BlogPost,
-	locale: SupportedLocale,
-): string {
-	const title = post.title[locale];
-	const summary = post.summary[locale];
-	const body = post.blocks
-		.map((block) => serializeBlogBlock(block, locale))
-		.filter(Boolean)
-		.join("\n\n");
-
-	return `# ${title}\n\n${summary}\n\n${body}`.trim();
-}
-
 /**
  * Render a markdown representation of the given pathname for AI agents.
  * Returns null when the route has no meaningful markdown (e.g. purely visual
  * or unmapped routes), so the caller falls through to the default HTML.
  *
  * Note: this is a structured-data summary derived from existing content
- * registries and blog/component-doc sources — not a lossy HTML scrape.
+ * registries and component documentation — not a lossy HTML scrape.
  */
 export async function renderMarkdownForAgents(
 	pathname: string,
@@ -151,7 +104,6 @@ export async function renderMarkdownForAgents(
 		"/": "home",
 		"/work": "work",
 		"/components": "components",
-		"/blog": "blog",
 		"/iphone": "iphone",
 	};
 	const staticId = staticMap[basePath];
@@ -162,17 +114,6 @@ export async function renderMarkdownForAgents(
 		}
 		const full = `${body}${FOOTER}`;
 		return { body: full, tokens: estimateTokens(full) };
-	}
-
-	// Blog post: /blog/{slug}
-	if (basePath.startsWith("/blog/")) {
-		const slug = basePath.slice("/blog/".length);
-		const post = BLOG_POSTS.find((candidate) => candidate.slug === slug);
-		if (!post) {
-			return null;
-		}
-		const body = `${buildBlogPostMarkdown(post, locale)}${FOOTER}`;
-		return { body, tokens: estimateTokens(body) };
 	}
 
 	// Component doc: /components/{slug}

@@ -1,14 +1,5 @@
-import {
-	Bot,
-	FileText,
-	Network,
-	TrendingUp,
-	Users,
-	ArrowUpRight,
-} from "lucide-react";
+import { Bot, FileText, Network, TrendingUp, Users } from "lucide-react";
 import { Badge } from "~/components/ui/badge";
-import { BLOG_POSTS } from "~/data/blog";
-import Link from "next/link";
 import {
 	ExternalLinks,
 	FaqBlock,
@@ -534,9 +525,6 @@ export function LunariaSearchEcosystemPage({
 					</article>
 				</div>
 
-				{/* Related Blog Articles */}
-				<RelatedArticles locale={locale} />
-
 				{/* Bottom section: FAQ, Links & Related projects */}
 				<div className="mt-12 space-y-6 lg:mt-16">
 					<FaqBlock caseStudy={caseStudy} locale={locale} />
@@ -548,50 +536,5 @@ export function LunariaSearchEcosystemPage({
 				<AuthorCard locale={locale} />
 			</div>
 		</main>
-	);
-}
-
-function RelatedArticles({ locale }: { locale: SupportedLocale }) {
-	const articles = BLOG_POSTS.filter((post) =>
-		[
-			"why-one-site-is-not-enough",
-			"seo-2026-ai-search",
-			"how-i-built-search-ecosystem",
-		].includes(post.slug),
-	);
-
-	const title =
-		locale === "ru" ? "Материалы по теме (Блог)" : "Related Articles (Blog)";
-	const readLabel = locale === "ru" ? "Читать статью" : "Read article";
-
-	return (
-		<section className="mt-8 py-4">
-			<h2 className="mb-4 font-bold text-2xl text-foreground">{title}</h2>
-			<div className="grid grid-cols-1 gap-4">
-				{articles.map((post) => (
-					<Link
-						key={post.slug}
-						href={`/${locale}/blog/${post.slug}`}
-						className="group flex flex-col justify-between border-b border-primary/10 pb-4 last:border-b-0 transition-colors hover:text-accent"
-					>
-						<div>
-							<Badge className="mb-2 bg-accent/10 text-accent border border-accent/20 text-[10px] rounded-full animate-pulse-slow">
-								{post.category}
-							</Badge>
-							<p className="font-semibold text-sm text-foreground group-hover:text-accent transition-colors leading-snug">
-								{post.title[locale]}
-							</p>
-							<p className="mt-1.5 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-								{post.summary[locale]}
-							</p>
-						</div>
-						<span className="mt-4 inline-flex items-center text-xs font-semibold uppercase tracking-wider text-accent group-hover:text-accent/90">
-							{readLabel}
-							<ArrowUpRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-						</span>
-					</Link>
-				))}
-			</div>
-		</section>
 	);
 }

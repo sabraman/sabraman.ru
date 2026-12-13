@@ -1,5 +1,6 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
+import { stripLocalePrefix } from "./i18n/locale-paths";
 import { routing } from "./i18n/routing";
 import { renderMarkdownForAgents } from "./lib/seo/markdown-for-agents";
 
@@ -13,6 +14,12 @@ const intlMiddleware = createMiddleware(routing);
  * next-intl locale negotiation and redirects are unaffected.
  */
 async function proxy(request: NextRequest) {
+	// The dynamic project route can start streaming a 200 before notFound().
+	const path = stripLocalePrefix(request.nextUrl.pathname);
+	if (path === "/blog" || path.startsWith("/blog/")) {
+		return new NextResponse("Not Found", { status: 404 });
+	}
+
 	const accept = request.headers.get("accept") ?? "";
 	if (accept.includes("text/markdown")) {
 		const result = await renderMarkdownForAgents(request.nextUrl.pathname);

@@ -3,7 +3,6 @@ import type { ComponentDocSlug } from "~/components/legacy/docs/component-doc-pa
 import type { LocaleText, ProjectSlug } from "~/data/projects";
 import { getAllCaseStudyDiscoverabilityRecords } from "~/lib/projects/case-study-seo";
 import { SUPPORTED_LOCALES } from "~/lib/site-config";
-import { BLOG_POSTS } from "~/data/blog";
 import { getAllComponentDocDiscoverabilityRecords } from "./component-doc-seo";
 import {
 	getPublicRoutePolicy,
@@ -15,7 +14,7 @@ type SitemapFrequency = NonNullable<
 	MetadataRoute.Sitemap[number]["changeFrequency"]
 >;
 
-type ContentKind = "caseStudy" | "componentDoc" | "staticPage" | "blog";
+type ContentKind = "caseStudy" | "componentDoc" | "staticPage";
 
 type LocalizedContent = {
 	description: LocaleText;
@@ -41,10 +40,7 @@ type StaticIndexableConfig = LocalizedContent & {
 	changeFrequency: SitemapFrequency;
 	pathEn: string;
 	priority: number;
-	routeId: Extract<
-		PublicRouteId,
-		"components" | "home" | "iphone" | "work" | "blog"
-	>;
+	routeId: Extract<PublicRouteId, "components" | "home" | "iphone" | "work">;
 };
 
 const STATIC_INDEXABLE_CONTENT: StaticIndexableConfig[] = [
@@ -102,20 +98,6 @@ const STATIC_INDEXABLE_CONTENT: StaticIndexableConfig[] = [
 		title: {
 			en: "iPhone Portfolio Experience - Sabraman",
 			ru: "Интерактивное iPhone-портфолио Sabraman",
-		},
-	},
-	{
-		changeFrequency: "weekly",
-		description: {
-			en: "Read technical articles and deep dives on modern web development, frontend architecture, and search engine optimization by Sabraman.",
-			ru: "Технический блог Дани Юдина (Sabraman): подробные статьи о веб-разработке, архитектуре фронтенда и поисковой оптимизации (SEO).",
-		},
-		pathEn: "/blog",
-		priority: 0.9,
-		routeId: "blog",
-		title: {
-			en: "Blog - Technical Deep Dives by Sabraman",
-			ru: "Блог - Технические разборы от Sabraman",
 		},
 	},
 ];
@@ -197,28 +179,11 @@ export function getComponentDocIndexableContentEntries() {
 	);
 }
 
-export function getBlogPostIndexableContentEntries() {
-	return BLOG_POSTS.map((post) =>
-		toIndexableEntry("blog", {
-			changeFrequency: "weekly",
-			description: post.seo.description,
-			pathEn: `/blog/${post.slug}`,
-			priority: 0.85,
-			...(post.publishedAt ? { publishedAt: post.publishedAt } : {}),
-			routeId: "blogPost",
-			slug: post.slug,
-			title: post.seo.title,
-			updatedAt: post.updatedAt,
-		}),
-	);
-}
-
 export function getAllIndexableContentEntries() {
 	return [
 		...getStaticIndexableContentEntries(),
 		...getCaseStudyIndexableContentEntries(),
 		...getComponentDocIndexableContentEntries(),
-		...getBlogPostIndexableContentEntries(),
 	];
 }
 

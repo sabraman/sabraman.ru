@@ -622,16 +622,6 @@ function buildDestinations(locale: Locale, copy: (typeof COPY)[Locale]) {
 					: "Component experiments and UI surfaces.",
 			keywords: ["components", "ui", "ios", "компоненты"],
 		},
-		blog: {
-			key: "blog",
-			title: locale === "ru" ? "Блог" : "Blog",
-			url: localePath(locale, "/blog"),
-			description:
-				locale === "ru"
-					? "Технические разборы, статьи о веб-разработке, E-E-A-T, AI-поиске и архитектурных решениях."
-					: "Technical deep-dives, articles on web dev, E-E-A-T, and AI search.",
-			keywords: ["blog", "seo", "ai", "web", "блог", "статьи"],
-		},
 		vaparshop: {
 			key: "vaparshop",
 			title: copy.vaparshop,
