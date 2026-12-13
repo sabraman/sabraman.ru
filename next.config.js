@@ -12,6 +12,8 @@ const config = {
 	reactCompiler: true,
 	cacheComponents: true,
 	partialPrefetching: true,
+	// Keep next-intl rewrites on the same origin when bound to 127.0.0.1.
+	skipProxyUrlNormalize: true,
 	transpilePackages: ["next-mdx-remote"],
 
 	// SEO and Performance optimizations
