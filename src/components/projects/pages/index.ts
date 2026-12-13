@@ -1,3 +1,4 @@
+import { RoundbitPage } from "./RoundbitPage";
 import type { ProjectSlug } from "~/data/projects";
 import { ArchTaplinkPage } from "./ArchTaplinkPage";
 import type { ProjectPageProps } from "./CaseStudyPrimitives";
@@ -22,6 +23,7 @@ export const PROJECT_PAGE_COMPONENTS: Record<
 	ProjectSlug,
 	ProjectPageComponent
 > = {
+	roundbit: RoundbitPage,
 	daariatrans: DaariatransPage,
 	kukaracha: KukarachaPage,
 	"arch-taplink": ArchTaplinkPage,

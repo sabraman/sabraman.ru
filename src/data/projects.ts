@@ -18,6 +18,7 @@ export type ProjectSlug =
 	| "schrute-farm"
 	| "lunaria-search-ecosystem"
 	| "sleepoff"
+	| "roundbit"
 	| "spritefusion-pixel-snapper";
 
 export type ProjectCategoryId =
@@ -543,6 +544,32 @@ export const PROJECTS: ProjectItem[] = [
 				url: "https://github.com/sabraman/sleepoff",
 				label: GITHUB_LINK,
 			},
+		],
+	},
+	{
+		id: "roundbit",
+		slug: "roundbit",
+		repo: "roundbit.css",
+		visibility: "public",
+		category: "tools",
+		isFeaturedWork: false,
+		caseStudyRoute: "generic",
+		schemaEntityType: "SoftwareApplication",
+		title: "Roundbit.css",
+		short: {
+			en: "Pixel-art corners and borders in CSS, with a live shape editor.",
+			ru: "Пиксельные углы и рамки на CSS с интерактивным редактором.",
+		},
+		details: {
+			en: "Build stepped corners for buttons, panels and badges. Compare them with native border-radius, then copy the HTML or install the Tailwind utilities.",
+			ru: "Настройте ступенчатые углы кнопок и панелей, сравните их с border-radius и скопируйте HTML или установите утилиты Tailwind.",
+		},
+		tags: ["CSS", "Tailwind CSS", "shadcn", "Pixel Art"],
+		status: "live",
+		links: [
+			{ kind: "live", url: "https://roundbit.sabraman.art", label: LIVE_LINK },
+			{ kind: "live_secondary", url: "https://sabraman.art/components/roundbit", label: { en: "Install", ru: "Установка" } },
+			{ kind: "github", url: "https://github.com/sabraman/roundbit.css", label: GITHUB_LINK },
 		],
 	},
 	{

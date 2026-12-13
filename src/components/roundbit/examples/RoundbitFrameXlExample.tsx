@@ -1,17 +1,12 @@
-import { RoundbitFrame } from "~/components/roundbit";
+import styles from "./Preview.module.css";
 
 export function RoundbitFrameXlExample() {
 	return (
-		<RoundbitFrame
-			className="roundbit-xl roundbit-border-2 roundbit-border-solid roundbit-border-sky-500/85 w-[360px] shadow-[0_10px_0_rgba(36,56,102,0.26)]"
-			contentClassName="bg-[linear-gradient(180deg,#fbfdff_0%,#eff4ff_100%)] px-6 py-5 text-zinc-950"
+		<a
+			className={`${styles.xl} ${styles.border} flex w-full max-w-sm items-center justify-between bg-[#ac96ff] px-8 py-7 text-xl font-bold text-[#21193b] [--roundbit-color:#6345c0] hover:bg-[#c1afff] focus-visible:[--roundbit-color:#161226]`}
+			href="https://roundbit.sabraman.art"
 		>
-			<p className="font-mono text-[13px] text-zinc-950">
-				RoundbitFrame + roundbit-xl
-			</p>
-			<p className="mt-2 text-[13px] text-zinc-600 leading-relaxed">
-				Uniform frame corners with one stable frame stroke and shadow setup.
-			</p>
-		</RoundbitFrame>
+			Roundbit.css <span aria-hidden="true">↗</span>
+		</a>
 	);
 }

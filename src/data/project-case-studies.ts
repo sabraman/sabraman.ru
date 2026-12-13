@@ -70,6 +70,7 @@ const CASE_STUDY_UPDATED_AT_BY_SLUG: Record<ProjectSlug, string> = {
 	"smoky-market-loyalty-miniapp": "2026-06-14",
 	vaparshop: "2026-06-14",
 	sleepoff: "2026-06-14",
+	roundbit: "2026-12-13",
 	"spritefusion-pixel-snapper": "2026-06-14",
 };
 
@@ -80,6 +81,7 @@ const CASE_STUDY_PUBLISHED_AT_BY_SLUG: Record<ProjectSlug, string> = {
 	"arch-taplink": "2025-05-10",
 	"flower-mini-app": "2025-08-15",
 	sleepoff: "2026-06-14",
+	roundbit: "2026-12-13",
 	"spritefusion-pixel-snapper": "2026-06-14",
 	"horny-place": "2026-01-20",
 	"plonq-ai-search": "2026-02-10",
@@ -2751,6 +2753,37 @@ const PROJECT_CASE_STUDIES_BASE = {
 				"macOS Swift utility, pmset controls, and screen dimming",
 				"Утилита macOS на Swift, управление pmset и гашение экрана",
 			),
+		},
+	},
+	roundbit: {
+		slug: "roundbit",
+		projectId: "roundbit",
+		visibility: PROJECT_BY_SLUG.roundbit.visibility,
+		status: PROJECT_BY_SLUG.roundbit.status,
+		hero: {
+			badge: p("Open source", "Открытый код"),
+			summary: p("A CSS library for stepped corners. Try the same radius on a tiny button and a large panel, then copy the markup.", "CSS-библиотека для ступенчатых углов. Примерьте один радиус к маленькой кнопке и большой панели, затем скопируйте разметку."),
+		},
+		sections: [
+			section("context", p("Drawing a circle on a grid", "Окружность на сетке"), [
+				p("In a pixel-art interface a smooth curve stands out next to square sprites. A diagonal cut looks too sharp. Roundbit samples a circular arc one row at a time, keeping long steps near the edges and short steps at the bend.", "В пиксельном интерфейсе гладкая дуга выделяется рядом со спрайтами, а прямой скос делает углы острыми. Roundbit строит окружность по строкам сетки. У края ступени длиннее, на повороте короче."),
+			]),
+			section("architecture", p("One shape, two contours", "Одна форма, два контура"), [
+				p("The generator mirrors a quarter circle into a CSS polygon. The border has its own inner radius. Subtracting the stroke width keeps the two arcs centred even when the frame gets thicker.", "Генератор отражает четверть круга и собирает CSS-полигон. Для внутренней дуги он вычитает толщину линии из радиуса. Так центры обеих дуг совпадают даже у широкой рамки."),
+			]),
+			section("features", p("Try it on real sizes", "Проверка на разных размерах"), [
+				p("Switch between px, rem, percentages and container units. The sandbox compares 100, 200 and 500 pixel squares and lets you stack a border, a ring and a separate outline.", "Переключайте px, rem, проценты и единицы контейнера. В песочнице можно сравнить квадраты со сторонами 100, 200 и 500 пикселей и совместить рамку, кольцо и внешнюю обводку."),
+			]),
+		],
+		faq: [{
+			question: p("Does it need React?", "Нужен ли React?"),
+			answer: p("No. Use the stylesheet directly or add the Tailwind v4 utilities through the shadcn registry.", "Нет. Подключите файл стилей или добавьте утилиты Tailwind v4 через реестр shadcn."),
+		}],
+		seo: {
+			title: p("Roundbit.css — pixel-art corners", "Roundbit.css — пиксельные углы"),
+			description: PROJECT_BY_SLUG.roundbit.short,
+			keywords: { en: ["pixel art", "CSS borders", "Tailwind"], ru: ["пиксельные углы", "рамки CSS", "Tailwind"] },
+			ogSubtitle: PROJECT_BY_SLUG.roundbit.short,
 		},
 	},
 	"spritefusion-pixel-snapper": {

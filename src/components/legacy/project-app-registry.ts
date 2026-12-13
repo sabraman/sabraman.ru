@@ -146,6 +146,14 @@ const PROJECT_ICON_META: Record<ProjectSlug, ProjectAppIconMeta> = {
 		symbol: "SO",
 		motif: "spark",
 	},
+	roundbit: {
+		accentFrom: "#ad98ff",
+		accentTo: "#4b36af",
+		glow: "#e9e3ff",
+		badge: "CSS",
+		symbol: "RB",
+		motif: "grid",
+	},
 	"spritefusion-pixel-snapper": {
 		accentFrom: "#de5c8a",
 		accentTo: "#8b154a",
